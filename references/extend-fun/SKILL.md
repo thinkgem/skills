@@ -70,7 +70,7 @@ BPM、工作流、Flowable、CMS、内容管理、AI、消息推送、SSO、单�
 | UniApp移动端 | 手机端移动端、Uni-App | /uniapp/ | UniApp移动端开发。关键章节：项目结构、API调用 | /mobile-rest-api/ |
 | CMS内容管理 | CMS内容管理系统 | /cms/ | CMS内容管理、文章管理、站点管理。关键章节：站点配置、栏目管理 | /ai-cms/ |
 | 三员管理 | 涉密"三员"管理 | /manager3/ | 涉密三员管理。关键章节：角色配置、权限分离 | /permi-shiro/ |
-| OAuth2认证 | OAauth2统一认证服务 | /oauth2-server/ | OAuth2统一认证服务器。关键章节：认证配置、授权模式 | /sso-cas/、/permi-shiro/ |
+| OAuth2认证 | OAauth2统一认证服务 | /oauth2-server/ | OAuth2统一认证服务端。关键章节：认证配置、授权模式 | /sso-cas/、/permi-shiro/ |
 | 敏感词过滤 | 敏感词库管理 | /sensitive-word/ | 基于DFA算法的敏感词过滤、验证、查询、替换。关键章节：接口调用、后端工具 | |
 
 
