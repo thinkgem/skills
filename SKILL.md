@@ -7,8 +7,26 @@ description: "JeeSite快速开发平台文档总索引，内含 ERM 工具脚本
 
 JeeSite 快速开发平台文档 Skills 集合，供 AI Agent 检索和调用。
 
+## 开发规则（生成代码前必读）
+
+JeeSite 源码工程根目录已提供 `AGENTS.md` 开发规则：后端工程与前端工程各一份，内容按工程生效。本 Skill 不再内置或安装规则文件。
+
+| 适用工程 | 规则文件位置 | 必读时机 |
+|----------|--------------|----------|
+| 后端 `jeesite` | 后端工程根目录 `AGENTS.md` | 生成或修改 Entity、DAO、Mapper XML、Service、Controller、SQL 脚本、配置读取等**所有后端代码之前** |
+| 前端 `jeesite-vue` | 前端工程根目录 `AGENTS.md` | 生成或修改 Vue 页面、api、表格/表单、子表等**所有前端代码之前** |
+
+**强制要求**：
+
+1. 动手写代码前，先完整读取当前工程根目录的 `AGENTS.md`；一次改动同时涉及前后端（如新增 CRUD 模块）时，两个工程的 `AGENTS.md` 都要读。
+2. 规则优先级最高：与子 Skill 的示例文档冲突时，以 `AGENTS.md` 为准，并在回答中说明取舍。
+3. `AGENTS.md` 中的「允许 / 禁止」「反复踩坑点」「自检清单」视为交付前验收项，逐条自查后再回复用户。
+4. 不复制、不修改工程内的 `AGENTS.md`；规则由源码工程维护。
+5. 按工程生效：后端工程忽略前端规则，前端工程忽略后端规则。
+
 ## 使用流程
 
+0. **读取规则**：当前工作区是 JeeSite 工程时，先完整读取该工程根目录的 `AGENTS.md`（见「开发规则」）
 1. **匹配 Skill**：根据用户问题，在「Skills 列表」或「快速路由参考」中找到最相关的 skill-name
 2. **加载子 Skill**：读取 `references/<skill-name>/SKILL.md` 获取详细文档映射
 3. **匹配文档**：在子 Skill 的「文档映射」表中找到最相关的 permalink
@@ -17,7 +35,7 @@ JeeSite 快速开发平台文档 Skills 集合，供 AI Agent 检索和调用。
 6. **回答问题**：缓存文件有效期3天，自动更新缓存，并基于读取的文档内容回答
 7. **跨 Skill 场景**：如问题涉及多个领域，可同时加载多个子 Skill（见「跨 Skill 关联」）
 
-> ⚠️ **AI 强制规则**：在执行任何「代码生成」「创建 Entity/DAO/Service/Controller」「修改代码结构」操作之前，**必须**加载 `quick-start` Skill 并读取 `/standard/`（开发规范）文档，确认生成代码符合规范约束。详见「跨 Skill 关联」表中的"代码生成类"场景。
+> ⚠️ **AI 强制规则**：在执行任何「代码生成」「创建 Entity/DAO/Service/Controller」「修改代码结构」操作之前，**必须**先完整读取当前工程根目录的 `AGENTS.md` 规则，**并**加载 `quick-start` Skill 读取 `/standard/`（开发规范）文档，确认生成代码符合规范约束。详见「开发规则」「跨 Skill 关联」章节。
 
 ## Skills 列表
 

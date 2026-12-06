@@ -95,6 +95,16 @@ npx skills add github/awesome-copilot --skill java-springboot -g
 
 推荐：添加 -g 参数，全局安装。
 
+### 开发规则（读取工程 AGENTS.md）
+
+JeeSite 源码工程根目录已提供 `AGENTS.md` 开发规则，后端工程、前端工程各一份：
+
+- 生成或修改**后端**代码前，读取后端工程根目录的 `AGENTS.md`；
+- 生成或修改**前端**代码前，读取前端工程根目录的 `AGENTS.md`；
+- 一次改动同时涉及前后端时，两份都要读，规则优先于文档示例。
+
+本 Skill 不再内置或安装规则文件，规则统一在源码工程中维护。
+
 **在你的AI编程助手中使用**
    - Claude Code
    - Codex
