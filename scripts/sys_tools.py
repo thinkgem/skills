@@ -20,7 +20,8 @@
     python3 scripts/sys_tools.py module list
     python3 scripts/sys_tools.py module add --code sales --name 销售管理 --main-class com.jeesite.modules.sales.web.SalesOrderController
     python3 scripts/sys_tools.py menu tree
-    python3 scripts/sys_tools.py menu add --name 销售订单 --href /test/aiSalesOrder/list --permission test:aiSalesOrder:view --module test
+    python3 scripts/sys_tools.py menu add --name 销售管理 --module test --sort 9000
+    python3 scripts/sys_tools.py menu add --name 销售订单 --href /test/aiSalesOrder/list --module test --parent <目录菜单menuCode> --permission test:aiSalesOrder:view
     python3 scripts/sys_tools.py dict add-type --type sales_order_status --name 订单状态
     python3 scripts/sys_tools.py dict add-data --type sales_order_status --value 1 --label 待付款 --sort 10
     python3 scripts/sys_tools.py dict list --type sales_order_status
@@ -589,16 +590,16 @@ def cmd_menu(args, client):
         if not args.code:
             raise JeeSiteError('删除菜单需要 --code')
         return ok(client.get('/sys/menu/delete', {'menuCode': args.code}))
-    # add：新增菜单（默认顶级菜单，menuType=1 菜单）
-    if not (args.name and args.href):
-        raise JeeSiteError('新增菜单需要 --name 与 --href，例如 --href /test/aiSalesOrder/list')
+    # add：新增菜单（--href 省略即目录菜单；parentCode 缺省 0 为顶级菜单）
+    if not args.name:
+        raise JeeSiteError('新增菜单需要 --name；业务菜单再给 --href，目录菜单留空即可')
     form = client.get('/sys/menu/form', {'parentCode': args.parent or '0'})
     menu = dict(form.get('menu') or {})
     menu.update({
         'parentCode': args.parent or '0',
         'menuType': args.type or '1',
         'menuNameRaw': args.name,
-        'menuHref': args.href,
+        'menuHref': args.href or '',
         'moduleCodes': args.module or menu.get('moduleCodes') or '',
         'treeSort': args.sort if args.sort is not None else menu.get('treeSort'),
         'weight': args.weight if args.weight is not None else menu.get('weight'),
@@ -610,8 +611,10 @@ def cmd_menu(args, client):
     if not menu.get('moduleCodes'):
         raise JeeSiteError('新增菜单需要 --module（归属模块编码）')
     result = client.save_menu(menu, is_new=True)
-    log('[ OK ] 菜单已创建：%s' % args.name)
-    return ok({'menuName': args.name, 'menuHref': args.href,
+    kind = '菜单' if menu['menuHref'] else '目录菜单'
+    log('[ OK ] %s已创建：%s（parentCode=%s）' % (kind, args.name, menu['parentCode']))
+    return ok({'menuName': args.name, 'menuHref': menu['menuHref'],
+               'parentCode': menu['parentCode'],
                'permission': menu.get('permission'), 'message': result.get('message')})
 
 
@@ -699,8 +702,8 @@ def build_parser():
     menu.add_argument('action', choices=['list', 'tree', 'add', 'delete'])
     menu.add_argument('--code', help='菜单编码（删除时用）')
     menu.add_argument('--name', help='菜单名称')
-    menu.add_argument('--href', help='菜单地址，如 /test/aiSalesOrder/list')
-    menu.add_argument('--parent', help='上级菜单编码，默认 0')
+    menu.add_argument('--href', help='菜单地址，如 /test/aiSalesOrder/list；省略则建为目录菜单')
+    menu.add_argument('--parent', help='上级菜单编码（menu tree 的 id），默认 0 即顶级菜单')
     menu.add_argument('--module', help='归属模块编码')
     menu.add_argument('--permission', help='权限标识，如 test:aiSalesOrder:view')
     menu.add_argument('--type', help='菜单类型字典值，默认 1')

@@ -83,9 +83,10 @@ python3 scripts/sys_tools.py module list                  # 模块列表
 python3 scripts/sys_tools.py module add --code sales --name 销售管理 \
         --main-class com.jeesite.modules.sales.web.SalesOrderController
 python3 scripts/sys_tools.py module delete --code sales
-python3 scripts/sys_tools.py menu tree                    # 菜单树
+python3 scripts/sys_tools.py menu tree                    # 菜单树（返回的 id 即 menuCode，可作 --parent）
+python3 scripts/sys_tools.py menu add --name 销售管理 --module test --sort 9000          # 目录菜单（不写 --href）
 python3 scripts/sys_tools.py menu add --name 销售订单 --href /test/aiSalesOrder/list \
-        --module test --permission test:aiSalesOrder:view --sort 9010
+        --module test --parent <目录菜单menuCode> --permission test:aiSalesOrder:view --sort 9010
 python3 scripts/sys_tools.py menu delete --code <menuCode>
 python3 scripts/sys_tools.py dict types                   # 字典类型树
 python3 scripts/sys_tools.py dict add-type --type sales_order_status --name 订单状态
@@ -98,7 +99,7 @@ python3 scripts/sys_tools.py query offices --tree
 要点：
 
 - 模块必填项为 `moduleCode`、`moduleName`、`mainClassName`、`packageName`、`moduleSort`，脚本已给包名与排序默认值。
-- 菜单必填 `menuName`、`menuHref`、归属模块 `moduleCodes`；`menuType` 默认 `1`（菜单），脚本按父级 `parentCode`（默认 `0`）取默认值。
+- 菜单必填 `menuName`、归属模块 `moduleCodes`；不写 `--href` 即建为目录菜单，`menuType` 默认 `1`。`--parent` 缺省 `0`（顶级菜单），业务菜单建议先建模块目录菜单、再挂到其下，父级编码取 `menu tree` 返回的 `id`。
 - 字典分两级：`dictType`（类型）与 `dictData`（字典项），字典项排序字段是 `treeSort`。
 - `query` 支持 `users`、`employees`、`offices`、`companies`、`roles`、`posts`、`areas`、`modules`、`dict-types`、`menus`；树形数据走 `treeData`，其余走 `listData`。
 
