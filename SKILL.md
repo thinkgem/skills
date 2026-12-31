@@ -49,6 +49,7 @@ JeeSite 源码工程根目录已提供 `AGENTS.md` 开发规则：后端工程�
 | extend-fun     | 扩展功能专题  | BPM工作流、AI相关、CMS、SSO、OAuth2、定时任务、对象存储、敏感词等扩展功能 |
 | cloud-arch     | 云服务技术架构 | SaaS、集群、微服务、分布式事务等云服务架构 |
 | erm-tools      | ERM 模型文件工具 | 快速生成表、修改表 *.erm 模型文件 |
+| auto-build     | 平台自动配置  | 三类脚本：sys（模块/菜单/字典）、dbm（建表改表索引/实体/联表）、dfm（功能/主子表/界面） |
 | support        | 技术支持与服务 | 技术支持服务、版本区别、联系方式 |
 
 ## 工具脚本
@@ -58,11 +59,23 @@ JeeSite 源码工程根目录已提供 `AGENTS.md` 开发规则：后端工程�
 | 工具 | 位置 | 说明 | 用法 |
 |------|------|------|------|
 | ERM 文件工具 | `scripts/erm_tools.py` | 生成、增量修改、校验、备份回退 ERMaster 的 `.erm` 文件（ER 图 / 数据库表结构设计图），输出遵循 ERMaster 真实 XML 格式，可直接被 ERMaster 打开 | 详见子 Skill `references/erm-tools/SKILL.md` |
+| sys 工具（一类） | `scripts/sys_tools.py` | 登录/登出、创建模块、创建菜单、创建字典、sys 基础数据查询；同时提供公共客户端 `JeeSiteClient`，供其余脚本 import 复用 | 详见子 Skill `references/auto-build/SKILL.md` |
+| dbm 工具（二类） | `scripts/dbm_tools.py` | 建表、修改表、索引维护、建实体、维护实体、联表配置 | 同上 |
+| dfm 工具（三类） | `scripts/dfm_tools.py` | 建立功能、修改维护功能、主子表关系、动态界面组件配置 | 同上 |
+| 一条龙编排 | `scripts/auto_build.py` | 建表 + 建实体 + 建功能，支持按规格回滚 | 同上 |
 | 文档缓存 | `scripts/cache_docs.py` | 按 permalink 缓存并读取 JeeSite 文档 | 见「使用流程」第 4 步 |
 
 > ⚠️ **AI 强制规则**：用户提到 ERM、ERMaster、`.erm`、ER 图、数据库表结构设计图，或要求生成/修改/校验 ER 图文件时，
 > **必须**先读 `references/erm-tools/SKILL.md`（命令、JSON 规格字段、类型写法、示例），再执行 `python3 scripts/erm_tools.py <子命令> ...`；
 > 不要手写 ERM XML。改动前工具会自动备份到 `~/.cache/jeesite-erm-backups/`，出错可用 `restore` 子命令回退。
+>
+> ⚠️ **AI 强制规则**：用户要求「建表」「创建 XX 系统相关的表」「建模块/菜单/字典」「建表并生成实体/功能」「配主子表关系」时，
+> **必须**先读 `references/auto-build/SKILL.md`，再按类别执行 `scripts/sys_tools.py` / `scripts/dbm_tools.py` / `scripts/dfm_tools.py`，
+> 需要一条龙时用 `scripts/auto_build.py`；不要手写建表 SQL、不要直接拼接口。归属模块、分类、数据源、列类型等取值先查接口确认，不许臆造。
+>
+> ⚠️ **AI 强制规则（先方案后执行）**：任何写库命令（`build`、`delete`、`table/entity/index/join/fun/relation/comp` 的 `create`、`update`、`add`、`remove`、
+> `module/menu/dict` 的 `add`、`delete`）执行前，**必须**先只读探查、深度思考影响面，输出执行方案（要建/改的对象、影响与风险、将执行的命令、回滚方式），
+> 并询问用户是否按方案执行；**用户明确确认后才能执行**，未确认一律不写库。只读命令（`login`、`list`、`tree`、`query`、`show`、`schema`、`--dry-run`）可直接执行。
 
 ## 快速路由参考
 
@@ -76,6 +89,9 @@ JeeSite 源码工程根目录已提供 `AGENTS.md` 开发规则：后端工程�
 | SaaS多租户、集群部署、负载均衡、高可用、Spring Cloud微服务、Nacos、Gateway、分布式事务Seata、分库分表、读写分离、Spring Boot Admin监控、SkyWalking链路追踪、ELK日志收集 | cloud-arch |
 | 技术支持、版本区别、授权、联系方式、商业版、社区版 | support |
 | ERM 文件、ERMaster、.erm、ER 图、数据库表结构设计图、生成/修改/校验 ER 图文件 | 子 Skill **erm-tools**（`references/erm-tools/SKILL.md`）+ `scripts/erm_tools.py` |
+| 自动建表、创建 XX 系统相关的表、建表并生成实体、建表并生成功能/模块、按需求批量建表 | 子 Skill **auto-build**（`references/auto-build/SKILL.md`）+ `scripts/dbm_tools.py` / `scripts/dfm_tools.py` / `scripts/auto_build.py` |
+| 创建模块、创建菜单、创建字典、sys 基础数据查询 | 子 Skill **auto-build** + `scripts/sys_tools.py` |
+| 修改表结构、索引维护、维护实体、联表配置、主子表关系、动态界面配置 | 子 Skill **auto-build** + `scripts/dbm_tools.py` / `scripts/dfm_tools.py` |
 
 ## 跨 Skill 关联
 
@@ -93,6 +109,7 @@ JeeSite 源码工程根目录已提供 `AGENTS.md` 开发规则：后端工程�
 | 主子表（一对多）功能 | **quick-start** + backend-dev |
 | 导入导出 Excel | **quick-start** + backend-dev |
 | 前端 CRUD 开发 | **quick-start** + frontend-vue（或 frontend-beetl） |
+| 自动建表并生成实体/功能 | **auto-build** + **quick-start**（建表规范、编码规范） |
 
 ### 通用场景
 

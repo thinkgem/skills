@@ -19,7 +19,7 @@
 
 ### 精准路由，快速响应
 
-包括 1 主 Skill，7 大专业子 Skill，覆盖 JeeSite 全栈开发场景：
+包括 1 主 Skill，9 大专业子 Skill，覆盖 JeeSite 全栈开发场景：
 
 | Skill name     | 名称    | 说明   |
 |----------------|---------|---------|
@@ -31,6 +31,7 @@
 | extend-fun     | 扩展功能专题  | BPM工作流、AI相关、CMS、SSO、OAuth2、定时任务、对象存储、敏感词等扩展功能 |
 | cloud-arch     | 云服务技术架构 | SaaS、集群、微服务、分布式事务等云服务架构 |
 | erm-tools      | ERM 模型文件工具 | 快速生成表、修改表 *.erm 模型文件 |
+| auto-build     | 平台自动配置  | sys/dbm/dfm 三类脚本：模块菜单字典、建表改表索引、实体功能与主子表 |
 | support        | 技术支持与服务 | 技术支持服务、版本区别、联系方式 |
 
 ### 用户问题，推荐方向
@@ -43,6 +44,7 @@
 | Beetl、DataGrid、经典前端、全栈版 | frontend-beetl |
 | BPM工作流、CMS、SSO、OAuth2、消息推送、作业调度 | extend-fun |
 | SaaS多租户、集群、微服务、分布式事务、分库分表 | cloud-arch |
+| 自动建表、建模块菜单字典、建实体与功能 | auto-build |
 | 技术支持、版本区别、联系方式、授权 | support |
 
 ### 语义化检索，精准匹配
